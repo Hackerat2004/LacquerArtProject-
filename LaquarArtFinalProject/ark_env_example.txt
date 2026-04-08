@@ -1,0 +1,9 @@
+把下面这两行复制到 PowerShell 里执行，然后把真实值替换进去：
+
+$env:ARK_API_KEY="你的火山方舟API Key"
+$env:ARK_IMAGE_MODEL="你的Seedream模型ID或推理接入点名称"
+
+如果你暂时不知道模型ID，也可以先只设置 ARK_API_KEY，
+然后运行脚本时手动追加：
+
+python generate_image_with_seedream.py --model 你的模型ID

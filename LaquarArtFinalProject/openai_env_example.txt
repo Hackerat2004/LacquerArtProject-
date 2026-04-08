@@ -1,0 +1,6 @@
+把下面这一行复制到 PowerShell 里执行，然后把你的真实 Key 替换进去：
+
+$env:OPENAI_API_KEY="your_openai_api_key_here"
+
+如果你只想临时测试一次，直接在当前终端执行这一行即可。
+如果你想长期使用，可以把 Key 配到系统环境变量中。

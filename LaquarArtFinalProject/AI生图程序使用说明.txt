@@ -1,0 +1,130 @@
+AI生图程序使用说明
+
+一、这个程序现在能做什么
+
+本项目现在包含两部分程序：
+
+1. 提示词生成程序
+文件：generate_lacquer_prompt.py
+
+2. 自主生图程序
+文件：generate_image_with_seedream.py
+
+前者负责整理学生输入和原作者风格经验，后者负责真正调用火山方舟 Seedream 在线 API 自动生成图片。
+
+原来的提示词生成程序不是直接画图的软件，而是“生图前的提示词生成程序”。
+它的作用是：
+
+1. 读取学生填写的 JSON 关键词文件
+2. 自动结合乔十光代表作品中的风格经验
+3. 优先检验学生对原作者画风的理解
+4. 生成一份融合后的创作提示词
+5. 输出成 txt 和 json 两种结果文件
+6. 你再把提示词复制到 AI 生图平台中进行出图
+
+自主生图程序的作用是：
+
+1. 自动读取 student_keywords_input.json
+2. 自动生成融合后的提示词
+3. 自动调用火山方舟 Seedream 图像生成接口
+4. 自动把图片保存到本地 generated_images 文件夹
+
+
+二、你要先填写哪个文件
+
+文件名：
+student_keywords_input.json
+
+你只需要修改这里面的内容，不用改程序代码。
+
+现在这个 JSON 已经简化了，你主要只需要填：
+
+1. student_name
+2. reference_author
+3. reference_works
+4. title_hint
+5. style_keywords
+6. scene_keywords
+
+其中最重要的是 style_keywords。
+因为这个程序现在的首要任务，不是突出学生个人想法，而是检验学生是否抓住了原作者的画风特征。
+`avoid_keywords` 不是必须填写的内容。程序内部已经提供了默认的防跑偏限制词，学生可以不考虑这一项。
+
+
+三、运行方法
+
+在本项目文件夹里打开终端，运行：
+
+python generate_lacquer_prompt.py
+
+如果你要直接自主生图，运行：
+
+python generate_image_with_seedream.py
+
+在运行自主生图前，你需要先配置 ARK_API_KEY。
+参考文件：
+ark_env_example.txt
+
+如果你以后换了别的 JSON 文件名，比如：
+my_input.json
+
+那么运行：
+
+python generate_lacquer_prompt.py my_input.json
+
+
+四、运行后会生成什么
+
+1. generated_art_concept.txt
+作用：给人直接阅读，里面有融合后的关键词和最终提示词
+
+2. generated_art_prompt.json
+作用：保存结构化结果，便于展示“程序分析过程”
+
+3. generated_images 文件夹
+作用：保存自主生成的 PNG 图片
+
+
+五、推荐的实际操作顺序
+
+1. 先打开 student_keywords_input.json
+2. 先填写你理解到的原作者风格关键词，放进 style_keywords
+3. 再填写场景变化，放进 scene_keywords
+4. 保存文件
+5. 在终端运行 python generate_lacquer_prompt.py
+6. 打开 generated_art_concept.txt
+7. 复制其中“创作提示词”
+8. 粘贴到 ChatGPT 图像功能、即梦、文心一格、通义万相、Midjourney 或其他生图平台
+9. 生成图像
+10. 保留运行截图、提示词截图、生成结果图，作为论文或展示证明
+
+如果你要直接自主生图，则改为：
+
+1. 先填写 student_keywords_input.json
+2. 在 PowerShell 中设置 ARK_API_KEY
+3. 如果你已经知道模型ID，也可以一并设置 ARK_IMAGE_MODEL
+4. 运行 python generate_image_with_seedream.py
+5. 程序会自动输出提示词并保存图片
+6. 到 generated_images 文件夹里查看结果
+
+
+六、论文里可以怎么描述这个程序
+
+可直接使用下面这段意思：
+
+“本文并未直接让大模型自由生成图像，而是先由学生输入对原作者画风的理解性关键词，再通过程序将这些关键词与乔十光相关作品的稳定风格经验进行融合，输出更规范的图像提示词，最后将该提示词输入图像生成模型，从而得到一幅以检验风格理解为主、个人变化为辅的新作品方案。”
+
+如果你使用了自主生图脚本，也可以这样写：
+
+“在提示词生成阶段完成后，本文进一步通过 Python 脚本直接调用火山方舟 Seedream 图像生成接口，实现从关键词输入、风格融合到图像输出的自动化流程，从而将原本停留在提示词工程层面的尝试推进为真正的自主生图实践。”
+
+
+七、最关键的理解
+
+这个程序的重点不是替代艺术创作，而是：
+
+1. 帮助整理漆画语言
+2. 帮助学生证明自己理解了原作者风格
+3. 帮助把“感觉上的喜欢”变成“结构化的创作依据”
+4. 让学生的个人想法只作为轻微补充，而不是压过原作者风格
+5. 帮助后续 AI 生图更贴近课程作业目标
